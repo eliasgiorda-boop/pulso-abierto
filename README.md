@@ -6,7 +6,9 @@ Permite buscar por nombre o símbolo, filtrar, abrir el detalle de cada criptomo
 
 Programación Web, Módulo 4, Actividad 4. Autor: Elías Giorda. Es la versión final del proyecto construido a lo largo de la materia, preparada para producción y publicada.
 
-**Aplicación publicada:** pendiente (se agrega al completar el despliegue en Vercel).
+**Aplicación publicada:** https://pulso-abierto-tau.vercel.app
+
+**Repositorio:** https://github.com/eliasgiorda-boop/pulso-abierto
 
 ## Tecnologías
 
@@ -148,10 +150,41 @@ En el build de producción el parámetro se ignora. El código de simulación qu
 - **Cambio realizado.** Se extrajo ese bloque a una función, `aEstadoResultado`, que usan los dos hooks. Es la única modificación: no cambia ningún comportamiento ni toca otros archivos.
 - **Cómo se comprobó que no hubo regresiones.** `npm run lint` y `npm run build` (que incluye la comprobación de tipos) sin errores; `npm run test`, 9 de 9, incluidas las pruebas de consulta que pasan por ese código (carga y resultado, error y reintento); y `npm run test:e2e`, 48 de 48, que recorren el listado y el detalle sobre el build de producción.
 
+## Despliegue
+
+La aplicación está publicada en Vercel, vinculada a este repositorio: cada push a `main` genera un despliegue nuevo.
+
+| Configuración        | Valor                                    |
+| -------------------- | ---------------------------------------- |
+| Preset               | Vite                                     |
+| Comando de build     | `npm run build`                          |
+| Directorio de salida | `dist`                                   |
+| Variables de entorno | Ninguna                                  |
+| Rutas                | `vercel.json` (ver el problema de abajo) |
+
+**Problema encontrado solo en la versión publicada.** En el primer despliegue, entrar al detalle desde el listado funcionaba, pero abrir directamente o recargar `/criptomonedas/solana` devolvía la página `404: NOT_FOUND` de Vercel. La causa: la navegación interna la resuelve React Router en el navegador, pero en un acceso directo Vercel busca un archivo con esa ruta, que no existe. Se agregó `vercel.json` con una regla que resuelve todas las rutas con `index.html`. Después del segundo despliegue, la misma dirección carga el detalle, y una dirección inexistente muestra la página "Esta página no existe" de la aplicación.
+
 ## Uso de inteligencia artificial
 
-El código y la documentación se generaron con Claude (Anthropic), dirigido y controlado por el autor, que decide qué se acepta y se hace responsable del resultado. En la Actividad 4, Claude revisó el código y propuso tres mejoras de mantenibilidad posibles; el autor eligió una (el código duplicado). El detalle de la Actividad 3 está en `registro-uso-ia.pdf` y en `revision/` (prompt e informe de la revisión independiente, decisiones y evidencia).
+El código, la documentación y el despliegue se hicieron con Claude (Anthropic), dirigido y controlado por el autor, que decide qué se acepta y se hace responsable del resultado.
+
+| Documento                          | Contenido                                                                               |
+| ---------------------------------- | --------------------------------------------------------------------------------------- |
+| `registro-uso-ia-actividad-4.pdf`  | Actividad 4: roles, qué se pidió en cada etapa, decisiones, correcciones y limitaciones |
+| `revision/evidencias/actividad-4/` | Registro de verificación de la versión publicada y capturas                             |
+| `registro-uso-ia-actividad-3.pdf`  | Actividad 3                                                                             |
+| `revision/` (resto)                | Actividad 3: prompt e informe de la revisión independiente, decisiones y evidencia      |
 
 ## Verificación final
 
-Pendiente: se completa después del despliegue.
+| Comprobación          | Resultado                                                                                                                                                    |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Pruebas ejecutadas    | `npm run test`: 9 de 9. `npm run lint`: sin errores. `npm run test:e2e`: 48 de 48                                                                            |
+| Build generado        | `npm run build`: correcto (comprobación de tipos y build de Vite)                                                                                            |
+| Preview comprobado    | `npm run preview`: las 48 pruebas de Playwright corren sobre esa versión (carga, consulta, navegación, favoritas), con respuestas simuladas de la API        |
+| Despliegue realizado  | https://pulso-abierto-tau.vercel.app, desde la rama `main`                                                                                                   |
+| Versión publicada     | Con la API real de CoinGecko: consulta, detalle, recarga de una ruta de detalle, favoritas, formulario, vista de escritorio y móvil (390 px), consola limpia |
+| Dependencias          | `npm audit`: 0 vulnerabilidades                                                                                                                              |
+| Fecha de verificación | 3 de diciembre de 2026                                                                                                                                       |
+
+El detalle de cada comprobación de la versión publicada está en `revision/evidencias/actividad-4/registro.md`.
