@@ -177,14 +177,14 @@ El código, la documentación y el despliegue se hicieron con Claude (Anthropic)
 
 ## Verificación final
 
-| Comprobación          | Resultado                                                                                                                                                    |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Pruebas ejecutadas    | `npm run test`: 9 de 9. `npm run lint`: sin errores. `npm run test:e2e`: 48 de 48                                                                            |
-| Build generado        | `npm run build`: correcto (comprobación de tipos y build de Vite)                                                                                            |
-| Preview comprobado    | `npm run preview`: las 48 pruebas de Playwright corren sobre esa versión (carga, consulta, navegación, favoritas), con respuestas simuladas de la API        |
-| Despliegue realizado  | https://pulso-abierto-tau.vercel.app, desde la rama `main`                                                                                                   |
-| Versión publicada     | Con la API real de CoinGecko: consulta, detalle, recarga de una ruta de detalle, favoritas, formulario, vista de escritorio y móvil (390 px), consola limpia |
-| Dependencias          | `npm audit`: 0 vulnerabilidades                                                                                                                              |
-| Fecha de verificación | 3 de diciembre de 2026                                                                                                                                       |
+| Comprobación          | Resultado                                                                                                                                                                  |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pruebas ejecutadas    | `npm run test`: 9 de 9. `npm run lint`: sin errores. `npm run test:e2e`: 48 de 48                                                                                          |
+| Build generado        | `npm run build`: correcto (comprobación de tipos y build de Vite)                                                                                                          |
+| Preview comprobado    | `npm run preview`: las 48 pruebas de Playwright corren sobre esa versión (carga, consulta, navegación, favoritas), con respuestas simuladas de la API                      |
+| Despliegue realizado  | https://pulso-abierto-tau.vercel.app, desde la rama `main`                                                                                                                 |
+| Versión publicada     | Con la API real de CoinGecko: consulta, detalle, recarga de una ruta de detalle, favoritas, formulario, vista de escritorio y móvil (390 px y un teléfono), consola limpia |
+| Dependencias          | `npm audit`: 0 vulnerabilidades                                                                                                                                            |
+| Fecha de verificación | 3 de diciembre de 2026                                                                                                                                                     |
 
 El detalle de cada comprobación de la versión publicada está en `revision/evidencias/actividad-4/registro.md`.

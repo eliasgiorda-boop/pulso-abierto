@@ -29,4 +29,8 @@ Repositorio `eliasgiorda-boop/pulso-abierto`, rama `main`. Preset Vite, comando 
 | 01:03 | Vista móvil, 390 px de ancho | Tarjetas en una columna, sin desplazamiento horizontal (captura 5) |
 | 01:03 | Consola del navegador | Sin errores |
 
-La vista móvil se comprobó cargando la aplicación publicada en un marco de 390 px de ancho dentro de la misma pestaña, porque la ventana del navegador no se pudo achicar.
+## Comprobación en un teléfono
+
+3/12/2026, 01:21, captura 6, tomada por Elías en su teléfono sobre la URL publicada: búsqueda "BTC", "Consulta completa: 1 resultado", Bitcoin US$ 59.148,00. El formulario, el estado y la tarjeta ocupan una columna y entran en el ancho de la pantalla.
+
+Antes de esa prueba, la vista móvil se había comprobado cargando la aplicación publicada en un marco de 390 px de ancho dentro de la misma pestaña, porque la ventana del navegador no se pudo achicar (captura 5).
